@@ -1,65 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ariane Saulnier - UI/UX Designer & Web Developer</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="styles.css">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <div class="nav-card">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ariane Saulnier — UI/UX Designer & Web Developer</title>
+    <meta name="description" content="Portfolio of Ariane Saulnier, UI/UX designer and web developer in Paris." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/fonts/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html { background: #fff; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#work" data-i18n="skip"></a>
 
-            <!-- Hamburger -->
-            <button class="hamburger" aria-label="Open navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <!-- Navigation links -->
-            <div class="nav-content">
-                <button class="nav-button active" data-section="hero">
-                    <span class="nav-text">Home</span>
-                </button>
-
-                <button class="nav-button" data-section="about">
-                    <span class="nav-text">About</span>
-                </button>
-
-                <button class="nav-button" data-section="portfolio">
-                    <span class="nav-text">Portfolio</span>
-                </button>
-
-                <button class="nav-button" data-section="contact">
-                    <span class="nav-text">Contact</span>
-                </button>
-
-                <div class="nav-divider"></div>
-
-                <button class="nav-button language-toggle">
-                    <span class="nav-text">FR</span>
-                </button>
-            </div>
-
-        </div>
-    </nav>
-
-    <!-- Main Content Container -->
-    <div class="main-container">
-        <!-- Next section (shown underneath during transition) -->
-        <div class="section-preview" id="sectionPreview"></div>
-        
-        <!-- Current section (shrinks into circle during transition) -->
-        <div class="section-current" id="sectionCurrent">
-            <div class="section-content"></div>
-        </div>
+    <div class="loader" aria-hidden="true">
+      <svg class="loader-knot" viewBox="0 0 64 64"><path d="M10 46 C 2 30, 22 6, 36 18 S 46 52, 28 50 S 12 26, 34 20 S 60 34, 54 48" /></svg>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <header class="bar">
+      <nav class="bar-nav" aria-label="Main">
+        <ol>
+          <li><a href="#work" data-chapter="0" data-i18n="nav.0"></a></li>
+          <li><a href="#about" data-chapter="1" data-i18n="nav.1"></a></li>
+          <li><a href="#contact" data-chapter="2" data-i18n="nav.2"></a></li>
+        </ol>
+      </nav>
+      <button class="bar-lang" type="button" data-i18n="switchTo"></button>
+      <button class="bar-menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="bar-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden" data-i18n="menuOpen"></span>
+      </button>
+    </header>
+
+    <!-- Phones: the links in a full-screen panel, opened from the bar. -->
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Main">
+        <ol class="menu-list">
+          <li><a href="#work" data-i18n="nav.0"></a></li>
+          <li><a href="#about" data-i18n="nav.1"></a></li>
+          <li><a href="#contact" data-i18n="nav.2"></a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <main>
+      <section class="hero" id="top">
+        <canvas class="rope" aria-hidden="true"></canvas>
+        <h1 class="name">
+          <span class="name-1">Ariane</span>
+          <span class="name-2">Saulnier</span>
+        </h1>
+        <p class="role" data-slot="role"></p>
+      </section>
+
+      <section class="chapter work" id="work" data-chapter="0" aria-labelledby="work-label">
+        <header class="chapter-head">
+          <h2 class="chapter-title" id="work-label" data-i18n="workLabel"></h2>
+        </header>
+        <ol class="projects" data-slot="projects"></ol>
+      </section>
+
+      <section class="chapter about" id="about" data-chapter="1" aria-labelledby="about-label">
+        <header class="chapter-head">
+          <h2 class="chapter-title" id="about-label" data-i18n="aboutLabel"></h2>
+        </header>
+        <p class="bio" data-i18n="bio"></p>
+        <div class="cv">
+          <section class="cv-block">
+            <h3 class="cv-label" data-i18n="experienceLabel"></h3>
+            <ol class="cv-list" data-slot="experience"></ol>
+          </section>
+          <section class="cv-block">
+            <h3 class="cv-label" data-i18n="educationLabel"></h3>
+            <ol class="cv-list" data-slot="education"></ol>
+          </section>
+          <section class="cv-block cv-wide">
+            <h3 class="cv-label" data-i18n="hackathonsLabel"></h3>
+            <ol class="cv-list" data-slot="hackathons"></ol>
+          </section>
+          <section class="cv-block cv-wide cv-skills">
+            <h3 class="cv-label" data-i18n="skillsLabel"></h3>
+            <dl class="skills" data-slot="skills"></dl>
+          </section>
+        </div>
+      </section>
+
+      <section class="chapter contact is-inverted" id="contact" data-chapter="2" aria-labelledby="contact-title">
+        <canvas class="rope" aria-hidden="true"></canvas>
+        <h2 class="visually-hidden" id="contact-title" data-i18n="contactLabel"></h2>
+        <a class="email" data-slot="email"></a>
+        <ul class="links" data-slot="links"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footer"></span>
+      <a href="#top" class="foot-top" data-i18n="top"></a>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

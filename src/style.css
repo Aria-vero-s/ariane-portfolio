@@ -1,0 +1,801 @@
+/* ───────────── Type ───────────── */
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/fonts/CabinetGrotesk-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* ───────────── Tokens: one blue, white, and nothing else ───────────── */
+
+:root {
+  --blue: #1b34d1; /* 8.5:1 on white — every size of text passes AA */
+  --paper: #ffffff;
+  --soft: #5a6cde; /* the blue at 72% — secondary text, 4.7:1 */
+  --tint: #eef1fd; /* the blue at 7% — surfaces waiting for images */
+  --tint-2: #d9e0fa;
+  --hair: #c9d1f6;
+  --grotesk: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --m: clamp(20px, 4.4vw, 72px); /* page margin */
+  --gut: clamp(14px, 1.7vw, 24px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%231b34d1' stroke='white' stroke-width='3'/%3E%3C/svg%3E") 16 16, grab;
+  --held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%231b34d1' stroke='white' stroke-width='3'/%3E%3C/svg%3E") 16 16, grabbing;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--blue);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--grotesk);
+  font-weight: 450;
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.is-grab {
+  cursor: var(--grab);
+}
+.is-pulling,
+.is-pulling * {
+  cursor: var(--held) !important;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--blue);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 16px;
+}
+
+/* ───────────── Loading ───────────── */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--paper);
+  font-size: 18px;
+  transition: opacity 0.5s var(--ease), visibility 0.5s;
+}
+.loader-knot {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+}
+.loader-knot path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 5;
+  stroke-dasharray: 230;
+  stroke-dashoffset: 230;
+  animation: tie 1.6s var(--ease) infinite;
+}
+@keyframes tie {
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.is-ready .loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ───────────── The bar ───────────── */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+  padding: 22px var(--m);
+  font-size: 18px;
+  pointer-events: none;
+  transition: color 0.4s var(--ease);
+}
+.bar > * {
+  pointer-events: auto;
+}
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  box-shadow: inset 0 -1px 0 var(--hair);
+  transform: translateY(-101%);
+  transition: transform 0.6s var(--ease), background 0.4s var(--ease);
+}
+.bar.is-solid::before {
+  transform: none;
+}
+.bar a,
+.links a,
+.foot a {
+  text-decoration: none;
+}
+.bar-nav ol {
+  display: flex;
+  gap: 26px;
+}
+.bar-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 4px 0;
+}
+.bar-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.bar-nav a:hover::after,
+.bar-nav a:focus-visible::after,
+.bar-nav a[aria-current='true']::after {
+  transform: scaleX(1);
+}
+.bar-lang {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bar-menu {
+  display: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phones: the links behind a three-line button, in a full-screen blue panel. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--m) 14svh;
+  background: var(--blue);
+  color: var(--paper);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s var(--ease);
+}
+.menu.is-open {
+  clip-path: inset(0 0 0 0);
+}
+.menu-list a {
+  display: inline-block;
+  padding: 4px 0;
+  font-weight: 800;
+  font-size: 17vw;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+.menu :focus-visible {
+  outline-color: var(--paper);
+}
+.bar.is-open {
+  color: var(--paper);
+}
+.bar.is-open::before {
+  transform: translateY(-101%);
+}
+.bar.is-open :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ───────────── Ropes ───────────── */
+
+canvas.rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ───────────── Hero ───────────── */
+
+.hero {
+  --name-size: clamp(64px, 12.2vw, 250px);
+  --name-bottom: 8svh;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.name {
+  position: absolute;
+  left: calc(var(--m) - 0.06em);
+  bottom: var(--name-bottom);
+  z-index: 1;
+  font-weight: 800;
+  /* one line across the foot of the page */
+  font-size: var(--name-size);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* landscape: one line along the foot of the page, as in A's opening sheet */
+.name span {
+  display: inline-block;
+}
+.name-1 {
+  margin-right: 0.22em;
+}
+.role {
+  position: absolute;
+  left: var(--m);
+  bottom: calc(var(--name-bottom) + var(--name-size) * 0.84 + clamp(14px, 1.6vw, 26px));
+  max-width: calc(100% - var(--m) * 2);
+  z-index: 3;
+  font-weight: 500;
+  font-size: clamp(18px, 1.45vw, 23px);
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+}
+/* ───────────── Chapters ───────────── */
+
+.chapter {
+  position: relative;
+  padding: 0 var(--m);
+}
+.chapter-title {
+  font-weight: 800;
+  font-size: clamp(58px, 10.5vw, 196px);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+.line-mask,
+.tl-mask {
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* ───────────── Work ───────────── */
+
+.work {
+  padding-top: clamp(110px, 13vw, 200px);
+}
+.work .chapter-head {
+  padding-bottom: clamp(64px, 8vw, 130px);
+}
+
+/* JobPilot across the full width; the others two by two, the right column
+   set lower so the grid doesn't read as a row of cards. */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gut);
+  row-gap: clamp(90px, 10vw, 170px);
+  padding-bottom: clamp(160px, 18vw, 280px);
+}
+.project {
+  grid-column: span 6;
+}
+.project:nth-child(odd):not(.is-featured) {
+  margin-top: clamp(60px, 9vw, 160px);
+}
+.project.is-featured {
+  grid-column: 1 / -1;
+}
+
+.shot {
+  position: relative;
+  overflow: hidden;
+  background: var(--tint);
+  aspect-ratio: 16 / 10;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.project:hover .shot img {
+  transform: scale(1.025);
+}
+
+.caption {
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.caption-title {
+  font-weight: 750;
+  font-size: clamp(30px, 3.1vw, 54px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.caption-kind {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.caption-text {
+  margin-top: 14px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.caption-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--soft);
+}
+.caption-meta li:not(:last-child)::after {
+  content: '·';
+  margin: 0 8px;
+}
+.caption-links {
+  display: flex;
+  gap: 22px;
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.caption-links:empty {
+  display: none;
+}
+.caption-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.caption-links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* the featured caption: title on the left, the description beside it */
+.is-featured .caption {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gut);
+  margin-top: 34px;
+}
+.is-featured .caption > * {
+  grid-column: 7 / -1;
+}
+.is-featured .caption-title {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 4;
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 0.88;
+}
+.is-featured .caption-kind {
+  grid-row: 1;
+  margin-top: 0;
+}
+.is-featured .caption-text {
+  grid-row: 2;
+}
+.is-featured .caption-meta {
+  grid-row: 3;
+}
+.is-featured .caption-links {
+  grid-row: 4;
+}
+.is-featured .caption-text {
+  font-size: 18px;
+}
+
+/* ───────────── About ───────────── */
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gut);
+  padding-bottom: clamp(100px, 12vw, 200px);
+}
+.about .chapter-head {
+  grid-column: 1 / span 5;
+}
+.about .chapter-title {
+  font-size: clamp(58px, 8.4vw, 160px);
+}
+.bio {
+  grid-column: 6 / span 7;
+  padding-top: 40px;
+  font-weight: 450;
+  font-size: clamp(24px, 2.3vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.cv {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gut);
+  row-gap: clamp(56px, 6vw, 90px);
+  margin-top: clamp(90px, 10vw, 160px);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.cv-block {
+  grid-column: span 6;
+}
+.cv-wide {
+  grid-column: 1 / -1;
+}
+.cv-label {
+  padding-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--blue);
+}
+.cv-row {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  column-gap: var(--gut);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.cv-when {
+  grid-row: span 2;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.cv-what {
+  font-weight: 700;
+}
+.cv-where {
+  color: var(--soft);
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gut);
+}
+.skill {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.skill dt {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.skill dd {
+  text-wrap: pretty;
+}
+
+/* ───────────── Contact ───────────── */
+
+.contact {
+  padding-top: clamp(90px, 10vw, 150px);
+  padding-bottom: clamp(56px, 6vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gut);
+  align-content: start;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.contact > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+.email {
+  /* written on the rope: the line is its baseline, the knot its flourish */
+  grid-column: 4 / span 9;
+  justify-self: start;
+  margin-top: clamp(150px, 15vw, 250px);
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  z-index: 3 !important;
+}
+.email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.links {
+  /* just under the rope, set like the address above it; far enough below the rope
+     that pressing a link never grabs the rope instead */
+  grid-column: 4 / -1;
+  margin-top: clamp(30px, 2.6vw, 40px);
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.8em;
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 26px var(--m) 30px;
+  background: var(--blue);
+  color: var(--paper);
+  font-size: 18px;
+}
+.foot :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Trial: the contact section in the footer's colours (blue ground, white rope and text).
+   Remove the class is-inverted from .contact in index.html to go back. */
+.contact.is-inverted {
+  background: var(--blue);
+  color: var(--paper);
+}
+.contact.is-inverted :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ───────────── Tablets ───────────── */
+
+@media (max-width: 1100px) {
+  .about .chapter-head,
+  .bio {
+    grid-column: 1 / -1;
+  }
+  .bio {
+    padding-top: 36px;
+    max-width: 26em;
+  }
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .is-featured .caption-title,
+  .is-featured .caption > * {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .is-featured .caption-kind {
+    margin-top: 14px;
+  }
+}
+
+/* portrait tablets: the knot above, the name large beneath it */
+@media (max-aspect-ratio: 9/10) and (min-width: 760px) {
+  .name {
+    font-size: 17vw;
+    bottom: 12svh;
+  }
+  .name span {
+    display: block;
+  }
+  .role {
+    top: auto;
+    max-width: none;
+    bottom: calc(12svh + 17vw * 0.84 * 2 + 28px);
+  }
+}
+
+/* ───────────── Phones ───────────── */
+
+@media (max-width: 759px) {
+  .bar {
+    gap: 22px;
+    padding: 14px var(--m);
+    font-size: 18px;
+  }
+  .bar-nav {
+    display: none;
+  }
+  .bar-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .bar-menu-icon {
+    display: grid;
+    gap: 6px;
+    width: 26px;
+  }
+  .bar-menu-icon i {
+    display: block;
+    height: 2.5px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease), opacity 0.3s;
+  }
+  .bar.is-open .bar-menu-icon i:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+  .bar.is-open .bar-menu-icon i:nth-child(2) {
+    opacity: 0;
+  }
+  .bar.is-open .bar-menu-icon i:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+  .name {
+    bottom: 16svh;
+    font-size: 21.5vw;
+    line-height: 0.86;
+  }
+  .name span {
+    display: block;
+  }
+  .role {
+    top: auto;
+    max-width: none;
+    bottom: calc(16svh + 21.5vw * 0.86 * 2 + 18px);
+    font-size: 18px;
+  }
+  .work .chapter-head {
+    padding-bottom: 56px;
+  }
+  .work .chapter-title,
+  .about .chapter-title {
+    font-size: 17vw;
+  }
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+  }
+  .project:nth-child(odd):not(.is-featured) {
+    margin-top: 0;
+  }
+  .shot {
+    aspect-ratio: 16 / 11;
+  }
+  .caption {
+    margin-top: 20px;
+  }
+  .is-featured .shot {
+    margin: 0 calc(var(--m) * -1);
+  }
+  .is-featured .caption-title {
+    font-size: 15vw;
+  }
+
+  .bio {
+    font-size: 22px;
+    padding-top: 28px;
+  }
+  .cv-block {
+    grid-column: 1 / -1;
+  }
+  .cv-row {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  .cv-when {
+    grid-row: auto;
+    font-size: 18px;
+  }
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 80px;
+  }
+  .role span {
+    display: block;
+  }
+  .role .role-sep {
+    display: none;
+  }
+  .email {
+    align-self: flex-start;
+    margin-top: 140px;
+    font-size: 20px;
+  }
+  .links {
+    margin-top: 30px;
+    font-size: 20px;
+    justify-content: flex-start;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ───────────── Reduced motion ───────────── */
+
+@media (min-width: 760px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .loader-knot path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
