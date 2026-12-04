@@ -275,6 +275,9 @@ function layoutHero() {
   heroRope.gap = heroRope.stroke * 0.22
   const span = Math.min(W, typeTop)
   heroRope.maxPull = span * 0.28
+  // the canvas reaches below the hero by a full pull, so a rope pulled down past the
+  // bottom of the screen-high hero is drawn whole instead of cut off
+  heroRope.resize(W, H + Math.ceil(heroRope.maxPull * 1.6 + heroRope.stroke * 2)) // a quick pull swings further
   heroRope.breathe = reduced ? 0 : span * 0.004
   const nr = rel($('.name-2'), hero)
   const y = Math.min(H - 14, nr.y + nr.h + H * 0.03)
@@ -322,6 +325,10 @@ function layoutContact() {
     shape = tiedOnce(n, { x0: -30 - dx, x1: W + 30 - dx, y: 0, cx: 0, size }).map(([x, y]) => [x + dx, y + dy])
   }
   contactRope.gap = contactRope.stroke * 0.24
+  // as in the hero: room below for a pull (a quick one swings further than the pull
+  // itself), down over the footer to the very end of the page, and no further, or the
+  // canvas would add blank space below the footer
+  contactRope.resize(W, H + $('.foot').offsetHeight)
   // where the knot is along the rope (as fractions of its length): the throw slows there
   const off = shape.map(([, y]) => Math.abs(y - shape[0][1]) > contactRope.stroke * 0.8)
   const k0 = off.indexOf(true)

@@ -270,7 +270,11 @@ canvas.rope {
   position: relative;
   height: 100svh;
   min-height: 620px;
-  overflow: hidden;
+  /* sideways the knot's tails leave the page; downwards a pulled rope may hang over
+     the next section (drawn above it), so only the sides are clipped */
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 2;
   touch-action: pan-y;
 }
 .name {
@@ -543,7 +547,11 @@ canvas.rope {
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gut);
   align-content: start;
-  overflow: clip;
+  /* clipped at the sides only: a rope pulled down may hang over the footer */
+  overflow-x: clip;
+  overflow-y: visible;
+  position: relative;
+  z-index: 1;
   touch-action: pan-y;
 }
 .contact > :not(canvas) {
