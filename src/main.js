@@ -429,14 +429,13 @@ function scrollScenes() {
     })
   }
 
-  // About: what she is looking for, then the button, once the pitch is read.
-  gsap.from(['.status > *', '.cv-button'], {
+  // About: the button, once the paragraph is read.
+  gsap.from('.cv-button', {
     y: 24,
     autoAlpha: 0,
     duration: 1,
     ease: 'power3.out',
-    stagger: 0.08,
-    scrollTrigger: { trigger: '.status', start: 'top 88%', once: true },
+    scrollTrigger: { trigger: '.cv-button', start: 'top 92%', once: true },
   })
 
   // Background: the record comes in block by block.

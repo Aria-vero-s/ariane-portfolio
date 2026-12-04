@@ -64,7 +64,7 @@ export const PROJECTS = [
 const en = {
   meta: {
     title: 'Ariane Saulnier — UI/UX Designer & Web Developer',
-    description: 'Portfolio of Ariane Saulnier, UI/UX designer and front-end developer in Paris, looking for a position and open to freelance website projects.',
+    description: 'Portfolio of Ariane Saulnier, UI/UX designer and front-end developer, looking for a position and open to freelance website projects.',
   },
   nav: ['About', 'Work', 'Career', 'Contact'],
   switchTo: 'FR',
@@ -72,9 +72,7 @@ const en = {
   skip: 'Skip to work',
   role: 'UI/UX Designer · Web Developer · Creative Thinker',
   aboutLabel: 'About',
-  pitch: 'I design and build websites and web apps, from the first wireframe to the deployed product.',
-  now: 'Currently a student at École 42 Paris and a full-stack developer intern at MetaSense.',
-  seek: 'Looking for a position as a UI/UX designer or front-end developer, in Paris or remote. Also open to freelance website projects.',
+  pitch: 'I design and build websites and web apps, from the first wireframe to the deployed product. Currently a student at École 42 Paris and a full-stack developer intern at MetaSense. Looking for a position as a UI/UX designer or front-end developer, on-site or remote. Also open to freelance website projects.',
   cvLabel: 'Download my CV',
   cv: '/cv/ariane-saulnier-cv-en.pdf',
   workLabel: 'Portfolio',
@@ -140,7 +138,6 @@ const en = {
     ['Languages', 'French and English (bilingual), Italian (A2)'],
   ],
   contactLabel: 'Contact',
-  contactLead: 'A position to fill or a website project? Write to me.',
   footer: '© 2026 Ariane Saulnier',
   top: 'Back to top',
 }
@@ -148,7 +145,7 @@ const en = {
 const fr = {
   meta: {
     title: 'Ariane Saulnier — UI/UX Designer & Développeuse web',
-    description: 'Portfolio d’Ariane Saulnier, UI/UX designer et développeuse front-end à Paris, à la recherche d’un poste et ouverte aux projets freelance.',
+    description: 'Portfolio d’Ariane Saulnier, UI/UX designer et développeuse front-end, à la recherche d’un poste et ouverte aux projets freelance.',
   },
   nav: ['À propos', 'Projets', 'Parcours', 'Contact'],
   switchTo: 'EN',
@@ -156,9 +153,7 @@ const fr = {
   skip: 'Aller aux projets',
   role: 'UI/UX Designer · Web Developer · Creative Thinker',
   aboutLabel: 'À propos',
-  pitch: 'Je conçois et développe des sites et des applications web, de la première maquette au produit en ligne.',
-  now: 'Actuellement étudiante à l’École 42 Paris et stagiaire développeuse full-stack chez MetaSense.',
-  seek: 'À la recherche d’un poste de UI/UX designer ou de développeuse front-end, à Paris ou en télétravail. Également ouverte aux projets de sites web en freelance.',
+  pitch: 'Je conçois et développe des sites et des applications web, de la première maquette au produit en ligne. Actuellement étudiante à l’École 42 Paris et stagiaire développeuse full-stack chez MetaSense. À la recherche d’un poste de UI/UX designer ou de développeuse front-end, en présentiel ou en télétravail. Également ouverte aux projets de sites web en freelance.',
   cvLabel: 'Télécharger mon CV',
   cv: '/cv/ariane-saulnier-cv-fr.pdf',
   workLabel: 'Portfolio',
@@ -224,7 +219,6 @@ const fr = {
     ['Langues', 'Français et anglais (bilingue), italien (A2)'],
   ],
   contactLabel: 'Contact',
-  contactLead: 'Un poste à pourvoir ou un projet de site web\u202F? Écrivez-moi.',
   footer: '© 2026 Ariane Saulnier',
   top: 'Haut de page',
 }
