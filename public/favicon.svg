@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The loader's knot, thicker and cropped to read at tab size, on a white square
+       so it shows on light and dark tabs alike. -->
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <path d="M10 46 C 2 30, 22 6, 36 18 S 46 52, 28 50 S 12 26, 34 20 S 60 34, 54 48"
+        transform="translate(32 32) scale(0.84) translate(-32.34 -32.44)"
+        fill="none" stroke="#1b34d1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
