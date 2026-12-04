@@ -174,7 +174,11 @@ ul {
   display: inline-block;
   padding: 4px 0;
 }
-.bar-nav a::after {
+/* the underline that slides in under a link: the nav, and the contact and footer links */
+.bar-nav a::after,
+.email::after,
+.links a::after,
+.foot a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -188,7 +192,13 @@ ul {
 }
 .bar-nav a:hover::after,
 .bar-nav a:focus-visible::after,
-.bar-nav a[aria-current='true']::after {
+.bar-nav a[aria-current='true']::after,
+.email:hover::after,
+.email:focus-visible::after,
+.links a:hover::after,
+.links a:focus-visible::after,
+.foot a:hover::after,
+.foot a:focus-visible::after {
   transform: scaleX(1);
 }
 .bar-lang {
@@ -330,7 +340,7 @@ canvas.rope {
 /* ───────────── Work ───────────── */
 
 .work {
-  padding-top: clamp(110px, 13vw, 200px);
+  padding-top: 0;
 }
 .work .chapter-head {
   padding-bottom: clamp(64px, 8vw, 130px);
@@ -457,20 +467,74 @@ canvas.rope {
   font-size: 18px;
 }
 
-/* ───────────── About ───────────── */
+/* ───────────── About: who, what for, what next ───────────── */
 
-.about {
+.about,
+.background {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gut);
   padding-bottom: clamp(100px, 12vw, 200px);
 }
-.about .chapter-head {
+.about {
+  padding-top: clamp(110px, 13vw, 200px);
+  padding-bottom: clamp(130px, 15vw, 240px);
+}
+.about .chapter-head,
+.background .chapter-head {
   grid-column: 1 / span 5;
 }
-.about .chapter-title {
+.about .chapter-title,
+.background .chapter-title {
   font-size: clamp(58px, 8.4vw, 160px);
 }
+.pitch {
+  grid-column: 6 / span 7;
+  padding-top: 40px;
+  font-weight: 600;
+  font-size: clamp(28px, 2.9vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.status {
+  grid-column: 6 / span 7;
+  margin-top: clamp(40px, 4vw, 64px);
+  border-top: 2px solid var(--blue);
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.4;
+}
+.status p {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hair);
+  text-wrap: pretty;
+}
+.status p:last-child {
+  font-weight: 700;
+}
+.cv-button {
+  grid-column: 6 / span 7;
+  justify-self: start;
+  display: inline-flex;
+  gap: 0.6em;
+  margin-top: 36px;
+  padding: 16px 26px;
+  border: 2px solid var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.cv-button:hover,
+.cv-button:focus-visible {
+  background: var(--paper);
+  color: var(--blue);
+}
+
+/* ───────────── Background: the record ───────────── */
+
 .bio {
   grid-column: 6 / span 7;
   padding-top: 40px;
@@ -558,22 +622,23 @@ canvas.rope {
   position: relative;
   z-index: 1;
 }
+.contact-lead {
+  grid-column: 4 / span 9;
+  margin-top: clamp(110px, 11vw, 190px);
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 500;
+}
 .email {
   /* written on the rope: the line is its baseline, the knot its flourish */
   grid-column: 4 / span 9;
   justify-self: start;
-  margin-top: clamp(150px, 15vw, 250px);
+  margin-top: clamp(56px, 5.4vw, 84px);
   font-weight: 700;
   font-size: clamp(22px, 2.1vw, 32px);
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-decoration: none;
   z-index: 3 !important;
-}
-.email:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
 }
 .links {
   /* just under the rope, set like the address above it; far enough below the rope
@@ -588,9 +653,10 @@ canvas.rope {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.links a,
+.foot a {
+  position: relative;
+  display: inline-block;
 }
 
 .foot {
@@ -619,8 +685,19 @@ canvas.rope {
 
 @media (max-width: 1100px) {
   .about .chapter-head,
+  .background .chapter-head,
+  .pitch,
+  .status,
+  .cv-button,
   .bio {
     grid-column: 1 / -1;
+  }
+  .pitch,
+  .status {
+    max-width: 26em;
+  }
+  .pitch {
+    padding-top: 36px;
   }
   .bio {
     padding-top: 36px;
@@ -716,8 +793,19 @@ canvas.rope {
     padding-bottom: 56px;
   }
   .work .chapter-title,
-  .about .chapter-title {
+  .about .chapter-title,
+  .background .chapter-title {
     font-size: 17vw;
+  }
+  .about {
+    padding-bottom: 110px;
+  }
+  .pitch {
+    font-size: 25px;
+    padding-top: 28px;
+  }
+  .status {
+    font-size: 18px;
   }
   .projects {
     display: flex;
@@ -771,9 +859,12 @@ canvas.rope {
   .role .role-sep {
     display: none;
   }
+  .contact-lead {
+    margin-top: 110px;
+  }
   .email {
     align-self: flex-start;
-    margin-top: 140px;
+    margin-top: 44px;
     font-size: 20px;
   }
   .links {

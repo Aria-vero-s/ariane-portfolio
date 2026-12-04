@@ -72,6 +72,8 @@ function render() {
   if (mb) mb.textContent = $('.bar-menu').getAttribute('aria-expanded') === 'true' ? t.menuClose : t.menuOpen
   // one line on wide screens, one title per line on phones
   slot('role').innerHTML = t.role.split(' · ').map((r) => `<span>${r}</span>`).join('<span class="role-sep" aria-hidden="true"> · </span>')
+  slot('cv').href = t.cv
+  slot('cv').setAttribute('download', t.cv.split('/').pop())
   slot('experience').innerHTML = t.experience.map(row).join('')
   slot('education').innerHTML = t.education.map(row).join('')
   slot('hackathons').innerHTML = t.hackathons.map(row).join('')
@@ -346,6 +348,7 @@ const splits = new Map()
 const played = new Set()
 const REVEAL = [
   ['.chapter-title', 'words'],
+  ['.pitch', 'lines'],
   ['.bio', 'lines'],
 ]
 function splitAll() {
@@ -393,7 +396,7 @@ function scrollScenes() {
   })
   // the bar takes a white ground once the hero is behind you
   ScrollTrigger.create({
-    trigger: '.work',
+    trigger: '.about',
     start: 'top 80px',
     // never 'leaves': at the very bottom of the page the bar keeps its ground
     end: () => `+=${document.documentElement.scrollHeight}`,
@@ -426,7 +429,17 @@ function scrollScenes() {
     })
   }
 
-  // About: the record comes in block by block.
+  // About: what she is looking for, then the button, once the pitch is read.
+  gsap.from(['.status > *', '.cv-button'], {
+    y: 24,
+    autoAlpha: 0,
+    duration: 1,
+    ease: 'power3.out',
+    stagger: 0.08,
+    scrollTrigger: { trigger: '.status', start: 'top 88%', once: true },
+  })
+
+  // Background: the record comes in block by block.
   gsap.from('.cv-block', {
     y: 30,
     autoAlpha: 0,

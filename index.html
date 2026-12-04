@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ariane Saulnier — UI/UX Designer & Web Developer</title>
-    <meta name="description" content="Portfolio of Ariane Saulnier, UI/UX designer and web developer in Paris." />
+    <meta name="description" content="Portfolio of Ariane Saulnier, UI/UX designer and front-end developer in Paris, looking for a position and open to freelance website projects." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
@@ -21,9 +21,10 @@
     <header class="bar">
       <nav class="bar-nav" aria-label="Main">
         <ol>
-          <li><a href="#work" data-chapter="0" data-i18n="nav.0"></a></li>
-          <li><a href="#about" data-chapter="1" data-i18n="nav.1"></a></li>
-          <li><a href="#contact" data-chapter="2" data-i18n="nav.2"></a></li>
+          <li><a href="#about" data-chapter="0" data-i18n="nav.0"></a></li>
+          <li><a href="#work" data-chapter="1" data-i18n="nav.1"></a></li>
+          <li><a href="#background" data-chapter="2" data-i18n="nav.2"></a></li>
+          <li><a href="#contact" data-chapter="3" data-i18n="nav.3"></a></li>
         </ol>
       </nav>
       <button class="bar-lang" type="button" data-i18n="switchTo"></button>
@@ -37,9 +38,10 @@
     <div class="menu" id="menu" hidden>
       <nav aria-label="Main">
         <ol class="menu-list">
-          <li><a href="#work" data-i18n="nav.0"></a></li>
-          <li><a href="#about" data-i18n="nav.1"></a></li>
-          <li><a href="#contact" data-i18n="nav.2"></a></li>
+          <li><a href="#about" data-i18n="nav.0"></a></li>
+          <li><a href="#work" data-i18n="nav.1"></a></li>
+          <li><a href="#background" data-i18n="nav.2"></a></li>
+          <li><a href="#contact" data-i18n="nav.3"></a></li>
         </ol>
       </nav>
     </div>
@@ -54,16 +56,30 @@
         <p class="role" data-slot="role"></p>
       </section>
 
-      <section class="chapter work" id="work" data-chapter="0" aria-labelledby="work-label">
+      <!-- Who she is, what she offers and what she is looking for: right under the name. -->
+      <section class="chapter about" id="about" data-chapter="0" aria-labelledby="about-label">
+        <header class="chapter-head">
+          <h2 class="chapter-title" id="about-label" data-i18n="aboutLabel"></h2>
+        </header>
+        <p class="pitch" data-i18n="pitch"></p>
+        <div class="status">
+          <p data-i18n="now"></p>
+          <p data-i18n="seek"></p>
+        </div>
+        <a class="cv-button" data-slot="cv" download><span data-i18n="cvLabel"></span> <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="chapter work" id="work" data-chapter="1" aria-labelledby="work-label">
         <header class="chapter-head">
           <h2 class="chapter-title" id="work-label" data-i18n="workLabel"></h2>
         </header>
         <ol class="projects" data-slot="projects"></ol>
       </section>
 
-      <section class="chapter about" id="about" data-chapter="1" aria-labelledby="about-label">
+      <!-- The full record, after the work. -->
+      <section class="chapter background" id="background" data-chapter="2" aria-labelledby="background-label">
         <header class="chapter-head">
-          <h2 class="chapter-title" id="about-label" data-i18n="aboutLabel"></h2>
+          <h2 class="chapter-title" id="background-label" data-i18n="backgroundLabel"></h2>
         </header>
         <p class="bio" data-i18n="bio"></p>
         <div class="cv">
@@ -86,9 +102,10 @@
         </div>
       </section>
 
-      <section class="chapter contact is-inverted" id="contact" data-chapter="2" aria-labelledby="contact-title">
+      <section class="chapter contact is-inverted" id="contact" data-chapter="3" aria-labelledby="contact-title">
         <canvas class="rope" aria-hidden="true"></canvas>
         <h2 class="visually-hidden" id="contact-title" data-i18n="contactLabel"></h2>
+        <p class="contact-lead" data-i18n="contactLead"></p>
         <a class="email" data-slot="email"></a>
         <ul class="links" data-slot="links"></ul>
       </section>

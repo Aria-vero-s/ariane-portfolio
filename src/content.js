@@ -64,13 +64,19 @@ export const PROJECTS = [
 const en = {
   meta: {
     title: 'Ariane Saulnier — UI/UX Designer & Web Developer',
-    description: 'Portfolio of Ariane Saulnier, UI/UX designer and web developer in Paris.',
+    description: 'Portfolio of Ariane Saulnier, UI/UX designer and front-end developer in Paris, looking for a position and open to freelance website projects.',
   },
-  nav: ['Work', 'About', 'Contact'],
+  nav: ['About', 'Work', 'Career', 'Contact'],
   switchTo: 'FR',
   switchLabel: 'Version française',
   skip: 'Skip to work',
   role: 'UI/UX Designer · Web Developer · Creative Thinker',
+  aboutLabel: 'About',
+  pitch: 'I design and build websites and web apps, from the first wireframe to the deployed product.',
+  now: 'Currently a student at École 42 Paris and a full-stack developer intern at MetaSense.',
+  seek: 'Looking for a position as a UI/UX designer or front-end developer, in Paris or remote. Also open to freelance website projects.',
+  cvLabel: 'Download my CV',
+  cv: '/cv/ariane-saulnier-cv-en.pdf',
   workLabel: 'Portfolio',
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
@@ -83,8 +89,9 @@ const en = {
       role: 'Design and development',
     },
     festival: {
-      kind: 'Website redesign · UI design, WordPress',
+      kind: 'Website redesign',
       text: 'Redesign of the website of the Festival Musique de Chambre Lac-Baker, an annual chamber music festival: clearer navigation and an easier way to find the concerts.',
+      role: 'UI design and WordPress development',
     },
     lms: {
       kind: 'Learning platform',
@@ -102,8 +109,8 @@ const en = {
       role: 'Internship project at MetaSense · contribution to development and UI/UX',
     },
   },
-  aboutLabel: 'About',
-  bio: 'I’m a UI/UX designer and web developer in Paris. I study at École 42 and work as a full-stack developer intern at MetaSense, where I design and build a web application with Vue.js and Nuxt. Before that, I interned in IT Flight Ops at Air France. For two years, I also designed and built websites for clients of BeautifulCalf Productions. Before moving to tech, I taught music in schools in Canada and the United Kingdom.',
+  backgroundLabel: 'Career',
+  bio: 'Before moving to tech, I taught music in schools in Canada and the United Kingdom. I learned software development at Code Institute in London, then spent two years designing and building websites for clients of BeautifulCalf Productions. I now study at École 42 in Paris. After an IT internship in Flight Ops at Air France, I am a full-stack developer intern at MetaSense, where I design and build a web application with Vue.js and Nuxt.',
   experienceLabel: 'Experience',
   experience: [
     ['2026 —', 'Full-Stack Developer Intern', 'MetaSense'],
@@ -133,6 +140,7 @@ const en = {
     ['Languages', 'French and English (bilingual), Italian (A2)'],
   ],
   contactLabel: 'Contact',
+  contactLead: 'A position to fill or a website project? Write to me.',
   footer: '© 2026 Ariane Saulnier',
   top: 'Back to top',
 }
@@ -140,13 +148,19 @@ const en = {
 const fr = {
   meta: {
     title: 'Ariane Saulnier — UI/UX Designer & Développeuse web',
-    description: 'Portfolio d’Ariane Saulnier, UI/UX designer et développeuse web à Paris.',
+    description: 'Portfolio d’Ariane Saulnier, UI/UX designer et développeuse front-end à Paris, à la recherche d’un poste et ouverte aux projets freelance.',
   },
-  nav: ['Projets', 'À propos', 'Contact'],
+  nav: ['À propos', 'Projets', 'Parcours', 'Contact'],
   switchTo: 'EN',
   switchLabel: 'English version',
   skip: 'Aller aux projets',
   role: 'UI/UX Designer · Web Developer · Creative Thinker',
+  aboutLabel: 'À propos',
+  pitch: 'Je conçois et développe des sites et des applications web, de la première maquette au produit en ligne.',
+  now: 'Actuellement étudiante à l’École 42 Paris et stagiaire développeuse full-stack chez MetaSense.',
+  seek: 'À la recherche d’un poste de UI/UX designer ou de développeuse front-end, à Paris ou en télétravail. Également ouverte aux projets de sites web en freelance.',
+  cvLabel: 'Télécharger mon CV',
+  cv: '/cv/ariane-saulnier-cv-fr.pdf',
   workLabel: 'Portfolio',
   menuOpen: 'Ouvrir le menu',
   menuClose: 'Fermer le menu',
@@ -159,8 +173,9 @@ const fr = {
       role: 'Design et développement',
     },
     festival: {
-      kind: 'Refonte de site · UI design, WordPress',
+      kind: 'Refonte de site',
       text: 'Refonte du site du Festival Musique de Chambre Lac-Baker, un festival annuel de musique de chambre : une navigation plus claire et un accès plus simple aux concerts.',
+      role: 'UI design et développement WordPress',
     },
     lms: {
       kind: 'Plateforme d’apprentissage',
@@ -178,8 +193,8 @@ const fr = {
       role: 'Projet de stage chez MetaSense · contribution au développement et à l’UI/UX',
     },
   },
-  aboutLabel: 'À propos',
-  bio: 'Je suis UI/UX designer et développeuse web à Paris. Étudiante à l’École 42, je suis stagiaire développeuse full-stack chez MetaSense, où je conçois et développe une application web en Vue.js et Nuxt. Auparavant, j’ai été stagiaire IT Flight Ops chez Air France. Pendant deux ans, j’ai aussi conçu et développé des sites web pour les clients de BeautifulCalf Productions. Avant la tech, j’ai enseigné la musique dans des écoles au Canada et au Royaume-Uni.',
+  backgroundLabel: 'Parcours',
+  bio: 'Avant la tech, j’ai enseigné la musique dans des écoles au Canada et au Royaume-Uni. J’ai appris le développement logiciel au Code Institute, à Londres, puis j’ai conçu et développé pendant deux ans des sites web pour les clients de BeautifulCalf Productions. J’étudie aujourd’hui à l’École 42, à Paris. Après un stage IT Flight Ops chez Air France, je suis stagiaire développeuse full-stack chez MetaSense, où je conçois et développe une application web en Vue.js et Nuxt.',
   experienceLabel: 'Expérience',
   experience: [
     ['2026 —', 'Stagiaire développeuse full-stack', 'MetaSense'],
@@ -209,6 +224,7 @@ const fr = {
     ['Langues', 'Français et anglais (bilingue), italien (A2)'],
   ],
   contactLabel: 'Contact',
+  contactLead: 'Un poste à pourvoir ou un projet de site web\u202F? Écrivez-moi.',
   footer: '© 2026 Ariane Saulnier',
   top: 'Haut de page',
 }
