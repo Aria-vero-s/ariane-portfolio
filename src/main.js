@@ -281,13 +281,32 @@ function layoutHero() {
   const n = phone() ? 190 : 260
   const width = v === PRETZEL.phone ? 50 : v === PRETZEL.tablet ? 60 : 56
   // the drawing's lowest point (its out-tail leaves the page, so only what is on it counts)
-  const unit = splineRope(pretzelPoints(v.o), n)
+  let pts = pretzelPoints(v.o)
+  let unit = splineRope(pts, n)
   const low = Math.max(...unit.filter(([x]) => x < v.w).map(([, y]) => y))
-  const fitW = W / v.w
+  // a phone's knot keeps some air at the sides, as the tablet's does
+  const fitW = (W / v.w) * (v === PRETZEL.phone ? 0.92 : 1)
   const fitH = (typeTop - gap) / (low + width * 0.45)
   const sc = Math.min(fitW, fitH)
   const ox = (W - v.w * sc) / 2
-  const A = unit.map(([x, y]) => [ox + x * sc, y * sc])
+  // A phone's knot is held by the width, which leaves room above the type: centre it
+  // between the bar and the type rather than up against the bar, its in-tail reaching
+  // further up so it still comes in from off the page.
+  let oy = 0
+  if (v === PRETZEL.phone) {
+    const bar = $('.bar').offsetHeight
+    const top = Math.min(...unit.filter(([, y]) => y > v.o.inTail[1][1]).map(([, y]) => y)) - width * 0.45
+    const room = typeTop - gap - bar - (low + width * 0.45 - top) * sc
+    oy = Math.max(0, bar + room / 2 - top * sc)
+    if (oy > 0) {
+      // the tail's first point, moved up along its own line
+      const [[x0, y0], [x1, y1]] = v.o.inTail
+      const up = oy / sc
+      pts = [[x0 + ((x0 - x1) / (y1 - y0)) * up, y0 - up], ...pts.slice(1)]
+      unit = splineRope(pts, n)
+    }
+  }
+  const A = unit.map(([x, y]) => [ox + x * sc, oy + y * sc])
   heroRope.stroke = Math.max(12, width * sc * 0.85)
   heroRope.gap = heroRope.stroke * 0.22
   const span = Math.min(W, typeTop)

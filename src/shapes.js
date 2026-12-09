@@ -121,7 +121,7 @@ const trefoil = (t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Mat
 export const PRETZEL = {
   landscape: { w: 1600, h: 1000, type: 664, o: { cx: 760, cy: 330, sx: 150, sy: 112, rot: 3.05, inTail: [[480, -90], [505, 30]], outTail: [[1180, 610], [1400, 640], [1700, 600]] } },
   tablet: { w: 1200, h: 1600, type: 1080, o: { cx: 560, cy: 520, sx: 150, sy: 160, rot: 3.05, inTail: [[242, -90], [280, 100]], outTail: [[880, 950], [1060, 1010], [1300, 1030]] } },
-  phone: { w: 900, h: 1800, type: 1268, o: { cx: 430, cy: 540, sx: 118, sy: 150, rot: 3.05, inTail: [[104, -90], [142, 150]], outTail: [[680, 990], [820, 1080], [1000, 1120]] } },
+  phone: { w: 900, h: 1800, type: 1268, o: { cx: 430, cy: 470, sx: 132, sy: 138, rot: 3.05, inTail: [[104, -90], [142, 150]], outTail: [[690, 900], [830, 975], [1000, 1005], [1250, 1020]] } },
 }
 
 /** The pretzel's on-curve points, in sheet units. `t0`/`t1` choose how much of
