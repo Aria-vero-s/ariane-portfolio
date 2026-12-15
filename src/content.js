@@ -66,7 +66,7 @@ const en = {
     title: 'Ariane Saulnier — UI/UX Designer & Web Developer',
     description: 'Portfolio of Ariane Saulnier, UI/UX designer and full-stack developer, looking for a position and open to freelance website projects.',
   },
-  nav: ['About', 'Work', 'Career', 'Contact'],
+  nav: ['About', 'Work', 'Background', 'Contact'],
   switchTo: 'FR',
   switchLabel: 'Version française',
   skip: 'Skip to work',
@@ -107,7 +107,7 @@ const en = {
       role: 'Internship project at MetaSense · contribution to development and UI/UX',
     },
   },
-  backgroundLabel: 'Career',
+  backgroundLabel: 'Background',
   bio: 'Before moving to tech, I taught music in schools in Canada and the United Kingdom. I learned software development at Code Institute in London, then spent two years designing and building websites for clients of BeautifulCalf Productions. I now study at École 42 in Paris. After an IT internship in Flight Ops at Air France, I am a full-stack developer intern at MetaSense, where I design and build a web application with Vue.js and Nuxt.',
   experienceLabel: 'Experience',
   experience: [
