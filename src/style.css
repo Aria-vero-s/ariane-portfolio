@@ -484,7 +484,8 @@ canvas.rope {
   grid-column: 1 / span 5;
 }
 .background .chapter-title {
-  font-size: clamp(58px, 8.4vw, 160px);
+  /* "Background" is 5em wide and its line is masked: any larger and it is cut at the column's edge */
+  font-size: clamp(58px, 7.2vw, 160px);
 }
 /* one paragraph, in the bio's type */
 .pitch {
@@ -666,6 +667,9 @@ canvas.rope {
   .cv-button,
   .bio {
     grid-column: 1 / -1;
+  }
+  .background .chapter-title {
+    font-size: clamp(58px, 8.4vw, 160px);
   }
   .pitch {
     max-width: 26em;
