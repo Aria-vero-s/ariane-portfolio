@@ -24,7 +24,6 @@ export const PROJECTS = [
     title: 'JobPilot',
     image: '/work/jobpilot.webp',
     stack: ['Nuxt', 'TypeScript', 'Supabase', 'Drizzle', 'WXT', 'AI SDK'],
-    year: '2026',
     links: [['site', 'https://jobpilot-kohl-nu.vercel.app/']],
   },
   {
@@ -39,7 +38,6 @@ export const PROJECTS = [
     title: 'Tutoring LMS',
     image: '/work/lms.webp',
     stack: ['React', 'TypeScript', 'Supabase'],
-    year: '2026',
     links: [['site', 'https://tutoring-staging.my-tutoring.workers.dev/']],
   },
   {

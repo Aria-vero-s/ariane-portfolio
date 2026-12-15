@@ -40,7 +40,6 @@ slot('email').textContent = contact.email
 slot('links').innerHTML = contact.links.map(([k, v]) => `<li><a href="${v}">${k}</a></li>`).join('')
 
 const pick = (v) => (typeof v === 'string' ? v : v[lang])
-const stackItems = (p) => [p.year, ...p.stack].filter(Boolean)
 
 slot('projects').innerHTML = PROJECTS.map(
   (p, i) => `
@@ -86,7 +85,7 @@ function render() {
     $('.caption-title', li).textContent = title
     $('.caption-kind', li).textContent = c.kind
     $('.caption-text', li).textContent = c.text
-    $('.caption-meta', li).innerHTML = [c.role, ...stackItems(p)]
+    $('.caption-meta', li).innerHTML = [c.role, ...p.stack]
       .filter(Boolean)
       .map((x) => `<li>${x}</li>`)
       .join('')
