@@ -306,13 +306,14 @@ function layoutHero() {
       if (!shift || ox + left * sc - shift >= 20) break
       sc *= 0.97
     }
-    if (shift) {
-      ox -= shift
-      // the out-tail still has to leave the page on the right
-      const [x, y] = pts[pts.length - 1]
-      pts = [...pts.slice(0, -1), [Math.max(x, (W - ox) / sc + width * 2), y]]
-      unit = splineRope(pts, n)
-    }
+    ox -= shift
+  }
+  // The out-tail always leaves the page on the right, however much room the drawing has beside it.
+  const [endX, endY] = pts[pts.length - 1]
+  const edge = (W - ox) / sc + width * 2
+  if (endX < edge) {
+    pts = [...pts.slice(0, -1), [edge, endY]]
+    unit = splineRope(pts, n)
   }
   // A phone's knot is held by the width, which leaves room above the type: centre it
   // between the bar and the type rather than up against the bar, its in-tail reaching
