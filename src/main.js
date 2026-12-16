@@ -289,8 +289,31 @@ function layoutHero() {
   // a phone's knot keeps some air at the sides, as the tablet's does
   const fitW = (W / v.w) * (v === PRETZEL.phone ? 0.92 : 1)
   const fitH = (typeTop - gap) / (low + width * 0.45)
-  const sc = Math.min(fitW, fitH)
-  const ox = (W - v.w * sc) / 2
+  let sc = Math.min(fitW, fitH)
+  let ox = (W - v.w * sc) / 2
+  // On tablets the knot's right lobe can reach behind the menu's links: slide the knot left,
+  // just clear of them, and shrink it only if that would push it off the left edge.
+  if (v !== PRETZEL.phone) {
+    const navLeft = rel($('.bar-nav'), hero).x - 24
+    const barH = $('.bar').offsetHeight
+    const body = unit.filter(([, y]) => y > v.o.inTail[1][1])
+    const left = Math.min(...body.map(([x]) => x)) - width / 2
+    let shift = 0
+    for (let i = 0; i < 30; i++) {
+      ox = (W - v.w * sc) / 2
+      const high = body.filter(([, y]) => (y - width / 2) * sc < barH).map(([x]) => ox + (x + width / 2) * sc)
+      shift = Math.max(0, Math.max(0, ...high) - navLeft)
+      if (!shift || ox + left * sc - shift >= 20) break
+      sc *= 0.97
+    }
+    if (shift) {
+      ox -= shift
+      // the out-tail still has to leave the page on the right
+      const [x, y] = pts[pts.length - 1]
+      pts = [...pts.slice(0, -1), [Math.max(x, (W - ox) / sc + width * 2), y]]
+      unit = splineRope(pts, n)
+    }
+  }
   // A phone's knot is held by the width, which leaves room above the type: centre it
   // between the bar and the type rather than up against the bar, its in-tail reaching
   // further up so it still comes in from off the page.
