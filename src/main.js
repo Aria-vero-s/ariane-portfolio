@@ -109,13 +109,13 @@ if (lenis) {
 function scrollTo(target, opts = {}) {
   const el = typeof target === 'string' ? $(target) : target
   if (!el) return
-  const offset = el.matches('.chapter, .project') && el.id !== 'index' ? -(phone() ? 64 : 96) : 0
+  const offset = el.matches('.chapter, .project') && el.id !== 'index' ? -96 : 0
   // the hero is pinned while the knot unties: its place in the page is where the untie ends,
   // so "top" means the very top, where the knot is still tied
   const to = el.id === 'top' ? 0 : el
-  // About sits right under the name: stop where the knot has untied and the whole name
+  // The intro with the CV button sits right under the name: stop where the knot has untied and the whole name
   // shows just below the bar, with its rule, rather than with the name scrolled away
-  if (el.id === 'about') return scrollToY(aboutStop(), opts)
+  if (el.id === 'cv') return scrollToY(introStop(), opts)
   if (lenis) lenis.scrollTo(to, { duration: 1.9, easing: (x) => 1 - Math.pow(1 - x, 4), offset, ...opts })
   else window.scrollTo(0, to === 0 ? 0 : el.getBoundingClientRect().top + scrollY + offset)
 }
@@ -126,7 +126,7 @@ function scrollToY(y, opts = {}) {
 }
 /** The scroll position where the hero's knot is untied and its name's top meets the bar. */
 let heroPin = null
-function aboutStop() {
+function introStop() {
   const pinned = heroPin ? heroPin.end - heroPin.start : 0
   const below = $('.name').offsetTop - $('.bar').offsetHeight - (phone() ? 6 : 10)
   return Math.round(pinned + Math.max(0, below))
@@ -399,7 +399,7 @@ function splitAll() {
       const rec = { split }
       splits.set(el, rec)
       if (played.has(el)) continue
-      gsap.set(parts, { yPercent: 112 })
+      gsap.set(parts, { yPercent: by === 'words' ? 135 : 112 }) // words: far enough to hide an accent too
       rec.trigger = ScrollTrigger.create({
         trigger: el,
         start: 'top 88%',

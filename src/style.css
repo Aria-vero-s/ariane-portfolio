@@ -336,6 +336,11 @@ canvas.rope {
   padding-bottom: 0.06em;
   margin-bottom: -0.06em;
 }
+/* the title's line is shorter than its capitals' accents: room for the À of "À propos" */
+.chapter-title .tl-mask {
+  padding-top: 0.25em;
+  margin-top: -0.25em;
+}
 
 /* ───────────── Work ───────────── */
 
@@ -484,7 +489,6 @@ canvas.rope {
   grid-column: 1 / span 5;
 }
 .background .chapter-title {
-  /* "Background" is 5em wide and its line is masked: any larger and it is cut at the column's edge */
   font-size: clamp(58px, 7.2vw, 160px);
 }
 /* one paragraph, in the bio's type */
