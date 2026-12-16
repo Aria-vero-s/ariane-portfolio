@@ -569,6 +569,20 @@ canvas.rope {
 .cv-where {
   color: var(--soft);
 }
+.cv-link {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.cv-link:hover {
+  text-decoration-thickness: 3px;
+}
 .skills {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

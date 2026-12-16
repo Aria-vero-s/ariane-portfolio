@@ -57,8 +57,11 @@ slot('projects').innerHTML = PROJECTS.map(
   </li>`,
 ).join('')
 
-const row = ([when, what, where]) =>
-  `<li class="cv-row"><span class="cv-when">${when}</span><span class="cv-what">${what}</span><span class="cv-where">${where}</span></li>`
+const readMore = (what, url) =>
+  `<a class="cv-link" href="${url}" target="_blank" rel="noopener" aria-label="${content[lang].readMore}: ${what}">${content[lang].readMore} ↗</a>`
+
+const row = ([when, what, where, url]) =>
+  `<li class="cv-row"><span class="cv-when">${when}</span><span class="cv-what">${what}</span><span class="cv-where">${where}${url ? readMore(what, url) : ''}</span></li>`
 
 function render() {
   const t = content[lang]

@@ -24,7 +24,10 @@ export const PROJECTS = [
     title: 'JobPilot',
     image: '/work/jobpilot.webp',
     stack: ['Nuxt', 'TypeScript', 'Supabase', 'Drizzle', 'WXT', 'AI SDK'],
-    links: [['site', 'https://jobpilot-kohl-nu.vercel.app/']],
+    links: [
+      ['site', 'https://jobpilot-kohl-nu.vercel.app/'],
+      ['code', 'https://github.com/Aria-vero-s/jobpilot'],
+    ],
   },
   {
     id: 'festival',
@@ -38,7 +41,10 @@ export const PROJECTS = [
     title: 'Tutoring LMS',
     image: '/work/lms.webp',
     stack: ['React', 'TypeScript', 'Supabase'],
-    links: [['site', 'https://tutoring-staging.my-tutoring.workers.dev/']],
+    links: [
+      ['site', 'https://tutoring-staging.my-tutoring.workers.dev/'],
+      ['code', 'https://github.com/Aria-vero-s/tutoring'],
+    ],
   },
   {
     id: 'bigwatts',
@@ -59,12 +65,19 @@ export const PROJECTS = [
   },
 ]
 
+// The posts about each hackathon, linked from its row.
+const HACKATHON_POSTS = {
+  lvmh: 'https://www.linkedin.com/posts/ariane-saulnier_hackathon-uxdesign-ecole42-share-7450948789848371200-HicF/',
+  dinum: 'https://www.linkedin.com/posts/ariane-saulnier_hackathon-42paris-dinum-ugcPost-7509712774370074624-cx0S/',
+  soda: 'https://www.instagram.com/p/CrJOH_ksjpN/',
+}
+
 const en = {
   meta: {
-    title: 'Ariane Saulnier — UI/UX Designer & Web Developer',
-    description: 'Portfolio of Ariane Saulnier, UI/UX designer and full-stack developer, looking for a position and open to freelance website projects.',
+    title: 'Ariane Saulnier — Portfolio',
+    description: 'UI/UX designer and full-stack developer. Based in Paris, available on-site or remote.',
   },
-  nav: ['About', 'Work', 'Background', 'Contact'],
+  nav: ['CV', 'Portfolio', 'About', 'Contact'],
   switchTo: 'FR',
   switchLabel: 'Version française',
   skip: 'Skip to work',
@@ -118,15 +131,16 @@ const en = {
   educationLabel: 'Education',
   education: [
     ['2024 —', 'Digital Technology Architect', 'École 42, Paris'],
-    ['2022 — 2023', 'Diploma in Software Development', 'Code Institute, London'],
+    ['2022 — 2023', 'Diploma in Software Development (e-commerce applications)', 'Code Institute, London'],
     ['2017 — 2020', 'Bachelor of Music Education', 'Université de Moncton'],
     ['2013 — 2017', 'Bachelor of Music Performance', 'Université d’Ottawa'],
   ],
   hackathonsLabel: 'Hackathons',
+  readMore: 'Read more',
   hackathons: [
-    ['2026', 'LVMH Louis Vuitton × 42', 'UX/UI for the Jardin d’Acclimatation'],
-    ['2026', 'LaSuite numérique × 42', 'An application around French government digital tools'],
-    ['2023', 'Code Institute × Trust In SODA', 'Websites on mental health for veterans'],
+    ['2026', 'LVMH Louis Vuitton × 42', 'UX/UI for the Jardin d’Acclimatation', HACKATHON_POSTS.lvmh],
+    ['2026', 'LaSuite numérique × 42', 'An application around French government digital tools', HACKATHON_POSTS.dinum],
+    ['2023', 'Code Institute × Trust In SODA', 'Websites on mental health for veterans', HACKATHON_POSTS.soda],
   ],
   skillsLabel: 'Skills',
   skills: [
@@ -142,10 +156,10 @@ const en = {
 
 const fr = {
   meta: {
-    title: 'Ariane Saulnier — UI/UX Designer & Développeuse web',
-    description: 'Portfolio d’Ariane Saulnier, UI/UX designer et développeuse full-stack, à la recherche d’un poste et ouverte aux projets freelance.',
+    title: 'Ariane Saulnier — Portfolio',
+    description: 'UI/UX designer et développeuse full-stack à Paris. Disponible en présentiel ou en télétravail.',
   },
-  nav: ['À propos', 'Projets', 'Parcours', 'Contact'],
+  nav: ['CV', 'Portfolio', 'À propos', 'Contact'],
   switchTo: 'EN',
   switchLabel: 'English version',
   skip: 'Aller aux projets',
@@ -199,15 +213,16 @@ const fr = {
   educationLabel: 'Formation',
   education: [
     ['2024 —', 'Architecte en technologie numérique', 'École 42, Paris'],
-    ['2022 — 2023', 'Diplôme en développement logiciel', 'Code Institute, Londres'],
+    ['2022 — 2023', 'Diplôme en développement logiciel (applications e-commerce)', 'Code Institute, Londres'],
     ['2017 — 2020', 'Baccalauréat en éducation musicale', 'Université de Moncton'],
     ['2013 — 2017', 'Baccalauréat en interprétation musicale', 'Université d’Ottawa'],
   ],
   hackathonsLabel: 'Hackathons',
+  readMore: 'En savoir plus',
   hackathons: [
-    ['2026', 'LVMH Louis Vuitton × 42', 'UX/UI pour le Jardin d’Acclimatation'],
-    ['2026', 'LaSuite numérique × 42', 'Une application autour des outils numériques de l’État'],
-    ['2023', 'Code Institute × Trust In SODA', 'Des sites web sur la santé mentale des vétérans'],
+    ['2026', 'LVMH Louis Vuitton × 42', 'UX/UI pour le Jardin d’Acclimatation', HACKATHON_POSTS.lvmh],
+    ['2026', 'LaSuite numérique × 42', 'Une application autour des outils numériques de l’État', HACKATHON_POSTS.dinum],
+    ['2023', 'Code Institute × Trust In SODA', 'Des sites web sur la santé mentale des vétérans', HACKATHON_POSTS.soda],
   ],
   skillsLabel: 'Compétences',
   skills: [
